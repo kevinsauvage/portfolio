@@ -15,8 +15,7 @@ declare global {
 
 test.describe('contact form', () => {
   test.beforeEach(async ({ page }) => {
-    // Deterministic reCAPTCHA: pre-register the script tag the provider looks
-    // for so it never loads Google's script, and expose a stubbed grecaptcha.
+    // Deterministic reCAPTCHA: the fixture aborts Google's script, so this stub stays.
     await page.addInitScript(() => {
       window.grecaptcha = {
         ready: callback => {
@@ -26,22 +25,6 @@ test.describe('contact form', () => {
         execute: () => Promise.resolve('e2e-captcha-token'),
         render: () => 0,
       };
-
-      // The provider short-circuits loading Google's script when a script tag
-      // with this id already exists. `document.head` may be unavailable when
-      // the init script runs, so wait for the DOM before adding the marker.
-      const addMarker = () => {
-        if (document.querySelector('#google-recaptcha-v3')) return;
-        const script = document.createElement('script');
-        script.id = 'google-recaptcha-v3';
-        (document.head ?? document.documentElement)?.appendChild(script);
-      };
-
-      if (document.head) {
-        addMarker();
-      } else {
-        document.addEventListener('DOMContentLoaded', addMarker, { once: true });
-      }
     });
 
     await page.goto('/');
@@ -58,7 +41,7 @@ test.describe('contact form', () => {
   });
 
   test('surfaces inline validation errors on empty submit', async ({ page }) => {
-    // The provider lazy-mounts once the contact section scrolls into view.
+    // The reCAPTCHA script lazy-loads once the contact section scrolls into view.
     await page.getByRole('form', { name: /contact form/i }).scrollIntoViewIfNeeded();
 
     await page.getByRole('button', { name: /send message/i }).click();

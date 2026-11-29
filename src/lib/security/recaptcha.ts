@@ -1,8 +1,6 @@
 /**
- * Minimal reCAPTCHA v3 client. Free of `react-google-recaptcha-v3` on purpose:
- * the form renders immediately, so importing it there would ship the library on
- * every page load. The provider injects Google's script; this only asks for a
- * token.
+ * Minimal reCAPTCHA v3 client. `GoogleReCaptchaProviderWrapper` injects Google's
+ * script; this only asks for a token.
  */
 
 /** The subset of `window.grecaptcha` this site uses. */
@@ -26,7 +24,7 @@ const readGrecaptcha = (): Grecaptcha | undefined =>
  * Resolves a reCAPTCHA v3 token for `action`.
  *
  * Rejects with {@link RecaptchaUnavailableError} when the script has not loaded:
- * the provider only mounts the script once the form nears the viewport, so this
+ * the wrapper only injects the script once the form nears the viewport, so this
  * is a "try again in a moment" case rather than a fatal one — which is exactly
  * what the `recaptchaUnavailable` copy says.
  */

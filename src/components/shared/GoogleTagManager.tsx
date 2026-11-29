@@ -9,7 +9,7 @@ import {
   normalizeMeasurementId,
   pushGoogleTagBootstrap,
 } from '@/lib/analytics';
-import { CONSENT_UPDATED_EVENT, hasTagManagerConsent } from '@/lib/consent';
+import { CONSENT_UPDATED_EVENT, hasAnalyticsConsent, hasTagManagerConsent } from '@/lib/consent';
 
 type Properties = {
   ga4MeasurementId?: string | undefined;
@@ -29,12 +29,15 @@ const GoogleTagManager = ({ ga4MeasurementId, gtmId }: Properties) => {
   const measurementId = normalizeMeasurementId(ga4MeasurementId);
   const containerId = normalizeGtmId(gtmId);
   const [hasConsent, setHasConsent] = useState(false);
+  // GA4 needs analytics consent itself: an ads-only grant must not send it a page view.
+  const [hasAnalytics, setHasAnalytics] = useState(false);
   const bootstrapped = useRef(false);
 
   useEffect(() => {
     const sync = () => {
       applyConsentToGtag();
       setHasConsent(hasTagManagerConsent());
+      setHasAnalytics(hasAnalyticsConsent());
     };
 
     sync();
@@ -45,16 +48,16 @@ const GoogleTagManager = ({ ga4MeasurementId, gtmId }: Properties) => {
 
   useEffect(() => {
     // Once per page load: re-granting consent must not queue a second config/page_view.
-    if (!hasConsent || !measurementId || bootstrapped.current) return;
+    if (!hasAnalytics || !measurementId || bootstrapped.current) return;
     bootstrapped.current = true;
     pushGoogleTagBootstrap(measurementId);
-  }, [hasConsent, measurementId]);
+  }, [hasAnalytics, measurementId]);
 
   if (!hasConsent) return null;
 
   return (
     <>
-      {measurementId ? (
+      {hasAnalytics && measurementId ? (
         <Script
           id='google-tag'
           strategy='lazyOnload'

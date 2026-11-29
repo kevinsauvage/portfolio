@@ -127,3 +127,16 @@ describe('GoogleTagManager', () => {
     );
   });
 });
+
+describe('GoogleTagManager with an ads-only grant', () => {
+  it('loads only the container when ads alone are allowed', () => {
+    const gtag = vi.fn();
+    globalThis.window.gtag = gtag;
+
+    render(<GoogleTagManager ga4MeasurementId={MEASUREMENT_ID} gtmId={CONTAINER_ID} />);
+    chooseConsent({ ...REFUSED, ad_storage: true });
+
+    expect(renderedSrcs()).toEqual([GTM_SRC]);
+    expect(gtag).not.toHaveBeenCalledWith('config', MEASUREMENT_ID);
+  });
+});

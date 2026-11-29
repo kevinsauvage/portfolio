@@ -1,27 +1,15 @@
-import type { ReactNode } from 'react';
-
 import GoogleReCaptchaProviderWrapper from './GoogleReCaptchaProviderWrapper';
 
 import { act, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-/**
- * `evaluations` counts how many times the library module is evaluated. The
- * wrapper must not import it: if it did, the count would already be 1 before the
- * form scrolls into view.
- */
-const recaptchaLib = vi.hoisted(() => ({
-  evaluations: 0,
-  testId: 'recaptcha-provider',
-  childText: 'form',
-}));
+const { SCRIPT_TEST_ID } = vi.hoisted(() => ({ SCRIPT_TEST_ID: 'recaptcha-script' }));
 
-vi.mock('react-google-recaptcha-v3', async () => {
+vi.mock('next/script', async () => {
   const { createElement } = await import('react');
-  recaptchaLib.evaluations += 1;
   return {
-    GoogleReCaptchaProvider: ({ children }: { children?: ReactNode }) =>
-      createElement('div', { 'data-testid': recaptchaLib.testId }, children),
+    default: ({ src }: { src: string }) =>
+      createElement('script', { 'data-testid': SCRIPT_TEST_ID, 'data-src': src }),
   };
 });
 
@@ -62,7 +50,7 @@ const stubIntersectionObserver = (): ObserverStub => {
 const renderWrapper = () =>
   render(
     <GoogleReCaptchaProviderWrapper reCaptchaKey='test-key'>
-      <p>{recaptchaLib.childText}</p>
+      <input aria-label='name' />
     </GoogleReCaptchaProviderWrapper>
   );
 
@@ -71,26 +59,26 @@ describe('GoogleReCaptchaProviderWrapper', () => {
     vi.unstubAllGlobals();
   });
 
-  it('renders children without loading the reCAPTCHA library before intersecting', () => {
+  it('renders children without the reCAPTCHA script before intersecting', () => {
     stubIntersectionObserver();
 
     renderWrapper();
 
-    expect(screen.getByText(recaptchaLib.childText)).toBeInTheDocument();
-    expect(screen.queryByTestId(recaptchaLib.testId)).not.toBeInTheDocument();
-    expect(recaptchaLib.evaluations).toBe(0);
+    expect(screen.getByLabelText('name')).toBeInTheDocument();
+    expect(screen.queryByTestId(SCRIPT_TEST_ID)).not.toBeInTheDocument();
   });
 
-  it('mounts the provider, and only then evaluates the library, once it intersects', async () => {
+  it('injects the script once it intersects, without remounting the children', () => {
     const observer = stubIntersectionObserver();
-
     renderWrapper();
-    expect(recaptchaLib.evaluations).toBe(0);
+    const input = screen.getByLabelText('name');
 
     act(() => observer.fireIntersection());
 
-    expect(await screen.findByTestId(recaptchaLib.testId)).toBeInTheDocument();
-    expect(screen.getByText(recaptchaLib.childText)).toBeInTheDocument();
-    expect(recaptchaLib.evaluations).toBe(1);
+    expect(screen.getByTestId(SCRIPT_TEST_ID)).toHaveAttribute(
+      'data-src',
+      'https://www.google.com/recaptcha/api.js?render=test-key'
+    );
+    expect(screen.getByLabelText('name')).toBe(input);
   });
 });
