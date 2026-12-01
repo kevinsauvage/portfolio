@@ -41,6 +41,12 @@ type ContactFormProps = {
  * Loads the zod schema on first use. Importing it eagerly would put zod (~33 KB
  * gzip) in every page's initial bundle, because the form renders on first paint.
  */
+/** A fixed reason for analytics: the user-facing message varies (e.g. retry seconds). */
+const errorReason = ({ fieldErrors }: ContactFormState): string => {
+  if (fieldErrors.captcha) return 'captcha';
+  return Object.keys(fieldErrors).length > 0 ? 'validation' : 'server';
+};
+
 const loadContactFieldsSchema = () =>
   import('@/schemas/contact-fields.schema').then(module => module.contactFieldsSchema);
 
@@ -82,9 +88,7 @@ const ContactForm = ({ reCaptchaKey }: ContactFormProps) => {
       trackEvent(ANALYTICS_EVENTS.CONTACT_FORM_SUBMIT_SUCCESS);
     }
     if (isNewResult && formState.status === 'error') {
-      trackEvent(ANALYTICS_EVENTS.CONTACT_FORM_SUBMIT_ERROR, {
-        message: formState.message ?? 'unknown',
-      });
+      trackEvent(ANALYTICS_EVENTS.CONTACT_FORM_SUBMIT_ERROR, { message: errorReason(formState) });
     }
 
     switch (formState.status) {
@@ -242,7 +246,6 @@ const ContactForm = ({ reCaptchaKey }: ContactFormProps) => {
             type='text'
             placeholder={copy.placeholders.fullName}
             required
-            minLength={2}
             maxLength={CONTACT_FIELD_LIMITS.fullName}
             aria-required='true'
             aria-invalid={!!fieldErrors.fullName}

@@ -182,6 +182,9 @@ describe('ContactForm', () => {
     await waitFor(() => {
       expect(mocks.toastError).toHaveBeenCalledWith('Validation failed');
     });
+    expect(trackEvent).toHaveBeenCalledWith(ANALYTICS_EVENTS.CONTACT_FORM_SUBMIT_ERROR, {
+      message: 'validation',
+    });
   });
 
   it('renders a form-level captcha error', async () => {
@@ -202,6 +205,9 @@ describe('ContactForm', () => {
     // must be awaited too — asserting it synchronously races the effect.
     await waitFor(() => {
       expect(mocks.toastError).toHaveBeenCalledWith('Captcha validation failed');
+    });
+    expect(trackEvent).toHaveBeenCalledWith(ANALYTICS_EVENTS.CONTACT_FORM_SUBMIT_ERROR, {
+      message: 'captcha',
     });
   });
 
