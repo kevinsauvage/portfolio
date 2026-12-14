@@ -50,8 +50,8 @@ const myEcommerceProject: Project = {
   highlights: [
     'Demo store in English, Spanish and French, running on a Shopify test store',
     'Brand copy, menus, policies and page content editable in Shopify, no redeploy needed',
-    'Storefront + Admin APIs typed end-to-end with GraphQL Code Generator',
-    'Automated accessibility (axe, WCAG 2.1 AA) and add-to-cart smoke tests in Playwright',
+    'Storefront and Customer Account APIs typed end-to-end with GraphQL Code Generator',
+    'Automated accessibility (axe, WCAG 2.2 AA) and add-to-cart smoke tests in Playwright',
   ],
   caseStudy: {
     tagline:
@@ -64,7 +64,7 @@ const myEcommerceProject: Project = {
     facts: [
       { label: 'Languages', value: '3' },
       { label: 'Page routes', value: '24' },
-      { label: 'Unit-test files', value: '75' },
+      { label: 'Unit-test files', value: '170+' },
       { label: 'Delivery markets', value: 'ES · FR' },
     ],
     features: [
@@ -101,7 +101,7 @@ const myEcommerceProject: Project = {
       {
         title: 'Newsletter & contact',
         description:
-          'A double opt-in newsletter and a contact form, both validated with Zod and rate limited.',
+          'A double opt-in newsletter and a contact form, both validated with Zod and protected by Cloudflare Turnstile.',
       },
       {
         title: 'Legal & consent',
@@ -132,7 +132,7 @@ const myEcommerceProject: Project = {
       {
         title: 'Typed GraphQL end-to-end',
         description:
-          'GraphQL Code Generator turns the Storefront and Admin schemas into a typed SDK, and CI fails if the generated output drifts from the committed files.',
+          'GraphQL Code Generator turns the Storefront and Customer Account schemas into a typed SDK, and CI fails if the generated output drifts from the committed files.',
       },
       {
         title: 'OAuth with PKCE',
@@ -145,9 +145,9 @@ const myEcommerceProject: Project = {
           'Cheap toggles like the wishlist use `useOptimistic`. The cart uses request-id sequencing, so the latest server answer always wins over a slower earlier one.',
       },
       {
-        title: 'Security headers and rate limiting',
+        title: 'Security headers and abuse control',
         description:
-          'Content-Security-Policy, HSTS and cross-origin headers, Zod-validated Server Actions, Upstash Redis rate limiting that holds across serverless instances, and store HTML sanitized before rendering.',
+          'Content-Security-Policy, HSTS and cross-origin headers, Zod-validated Server Actions, a Vercel Firewall rate-limit rule per IP, Turnstile on the public forms, and store HTML sanitized before rendering.',
       },
     ],
     responsibilities: [
@@ -158,9 +158,9 @@ const myEcommerceProject: Project = {
       'Set up deployment on Vercel, environment validation, error monitoring and SEO plumbing',
     ],
     quality: [
-      '75 Vitest files covering server actions, services, auth, rate limiting, caching and Shopify helpers, with enforced coverage thresholds',
-      'Playwright suites: axe accessibility checks (WCAG 2.1 AA, light and dark) over the main routes, and an add-to-cart smoke test',
-      'Strict TypeScript with generated GraphQL types and no hand-written API shapes',
+      '170+ Vitest files covering server actions, services, auth, caching and Shopify helpers, with enforced coverage thresholds',
+      'Playwright suites: axe accessibility checks (WCAG 2.2 AA, light and dark) over the main routes, and an add-to-cart smoke test',
+      'Strict TypeScript with generated GraphQL types for the Storefront and Customer Account APIs',
       'ESLint, Stylelint and Prettier, plus a codegen drift check in CI',
       'Sentry error reporting, with metadata, sitemap and robots rules generated for every language',
     ],
@@ -200,7 +200,6 @@ const myEcommerceProject: Project = {
     { name: 'shadcn/ui' },
     { name: 'Server Actions' },
     { name: 'Zod' },
-    { name: 'Upstash Redis' },
     { name: 'Playwright' },
     { name: 'Vercel' },
   ],
