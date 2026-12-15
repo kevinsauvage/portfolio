@@ -6,7 +6,6 @@ import prettier from 'eslint-plugin-prettier';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
-import unicorn from 'eslint-plugin-unicorn';
 import nextPlugin from '@next/eslint-plugin-next';
 import sonarjs from 'eslint-plugin-sonarjs';
 import security from 'eslint-plugin-security';
@@ -73,7 +72,6 @@ export default [
       prettier,
       import: importPlugin,
       'jsx-a11y': jsxA11y,
-      unicorn,
       '@next/next': nextPlugin,
       sonarjs,
       security,
@@ -90,20 +88,6 @@ export default [
       },
     },
     rules: {
-      // Unicorn rules
-      'unicorn/no-array-reduce': 'off',
-      'unicorn/no-array-for-each': 'off',
-      'unicorn/filename-case': 'off',
-      'unicorn/no-new-array': 'off',
-      'unicorn/prefer-module': 'off',
-      'unicorn/no-null': 'off',
-      'unicorn/prefer-global-this': 'off',
-      'unicorn/prevent-abbreviations': 'off',
-      'unicorn/no-useless-undefined': 'off',
-      'unicorn/prefer-top-level-await': 'off',
-      'unicorn/prefer-node-protocol': 'off',
-      'unicorn/no-anonymous-default-export': 'off',
-
       // Sort keys
 
       // Import sorting
