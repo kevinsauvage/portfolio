@@ -5,6 +5,7 @@ import { Body, H2, Overline } from '@/components/ui/Typography';
 import clsx from 'clsx';
 
 type SectionHeaderProps = {
+  id?: string;
   overline?: string;
   title: string | ReactNode;
   description?: string | ReactNode;
@@ -14,6 +15,7 @@ type SectionHeaderProps = {
 };
 
 const SectionHeader = ({
+  id,
   overline,
   title,
   description,
@@ -31,7 +33,9 @@ const SectionHeader = ({
         </div>
       )}
 
-      <H2 gradient={gradient}>{title}</H2>
+      <H2 id={id} gradient={gradient}>
+        {title}
+      </H2>
 
       {description && (
         <Body className={clsx('max-w-4xl', isCentered && 'mx-auto')}>{description}</Body>

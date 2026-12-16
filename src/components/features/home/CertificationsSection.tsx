@@ -7,9 +7,10 @@ import CertificationRow from './CertificationRow';
 
 const CertificationsSection: React.FC = () => {
   return (
-    <Section id='certifications'>
+    <Section id='certifications' aria-labelledby='certifications-title'>
       <div className={SECTION_STACK}>
         <SectionHeader
+          id='certifications-title'
           title={sections.certifications.title}
           description={sections.certifications.description}
         />

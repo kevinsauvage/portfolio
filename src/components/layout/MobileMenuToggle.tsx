@@ -72,7 +72,9 @@ const MobileMenuToggle = () => {
           <div className='flex flex-col h-full'>
             <div className='p-6 border-b border-zinc-800 flex items-center justify-between'>
               <div>
-                <H4 className='mb-0'>{layout.header.mobileMenu.title}</H4>
+                <H4 as='h2' className='mb-0'>
+                  {layout.header.mobileMenu.title}
+                </H4>
                 <BodySmall className='mt-1'>{layout.header.mobileMenu.subtitle}</BodySmall>
               </div>
               <button

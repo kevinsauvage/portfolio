@@ -10,11 +10,11 @@ import { ExternalLink } from 'lucide-react';
 
 const AboutSection: React.FC = () => {
   return (
-    <Section id='about'>
+    <Section id='about' aria-labelledby='about-title'>
       <div className={SECTION_STACK}>
         <div className='space-y-8'>
           <Reveal>
-            <H2>{sections.about.title}</H2>
+            <H2 id='about-title'>{sections.about.title}</H2>
           </Reveal>
           <Reveal
             as='p'

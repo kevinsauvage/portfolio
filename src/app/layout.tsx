@@ -89,27 +89,24 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         <PageViewTracker />
         <ScrollDetector />
         <SonnerToasterLoader />
-        <nav aria-label='Skip navigation'>
-          <a
-            id='skip-link'
-            href='#main-content'
-            className='sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary-600 focus:rounded-md focus:shadow-lg text-zinc-50'
-          >
-            Skip to main content
-          </a>
-        </nav>
+        <CookieBannerLoader />
+        <a
+          id='skip-link'
+          href='#main-content'
+          className='sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary-600 focus:rounded-md focus:shadow-lg text-zinc-50'
+        >
+          Skip to main content
+        </a>
         <Header />
         <main
           id='main-content'
           tabIndex={-1}
           className='min-h-dvh flex-1 h-full w-full flex flex-col outline-none'
-          aria-label='Main content'
         >
           {children}
         </main>
         <Footer />
         <ClientOnlyWidgets />
-        <CookieBannerLoader />
       </body>
     </html>
   );

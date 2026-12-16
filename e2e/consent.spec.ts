@@ -16,6 +16,19 @@ const trackTagRequests = async (page: Page) => {
 };
 
 test.describe('cookie consent', () => {
+  test('comes first in the tab order, then hands over to the skip link', async ({ page }) => {
+    await page.goto('/');
+    const banner = page.locator('section', { has: page.getByRole('button', ACCEPT_ALL) });
+    await expect(banner).toBeVisible();
+
+    await page.keyboard.press('Tab');
+    await expect(banner.locator(':focus')).toHaveCount(1);
+
+    await page.getByRole('button', REJECT_ALL).press('Enter');
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('link', { name: 'Skip to main content' })).toBeFocused();
+  });
+
   test('loads no Google tag before the visitor chooses', async ({ page }) => {
     const requests = await trackTagRequests(page);
     await page.goto('/');

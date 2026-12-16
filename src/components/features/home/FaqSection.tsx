@@ -8,10 +8,14 @@ import FaqItem from './FaqItem';
 
 const FaqSection: React.FC = () => {
   return (
-    <Section id='faq'>
+    <Section id='faq' aria-labelledby='faq-title'>
       <JsonLd data={[faqSchema]} />
       <div className={SECTION_STACK}>
-        <SectionHeader title={sections.faq.title} description={sections.faq.description} />
+        <SectionHeader
+          id='faq-title'
+          title={sections.faq.title}
+          description={sections.faq.description}
+        />
 
         <div className='mx-auto w-full max-w-3xl divide-y divide-zinc-800/70 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/70'>
           {faqs.map((faq, index) => (

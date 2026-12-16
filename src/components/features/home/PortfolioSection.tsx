@@ -7,9 +7,10 @@ import ProjectCard from './ProjectCard';
 
 const PortfolioSection: React.FC = () => {
   return (
-    <Section id='portfolio'>
+    <Section id='portfolio' aria-labelledby='portfolio-title'>
       <div className={SECTION_STACK}>
         <SectionHeader
+          id='portfolio-title'
           title={sections.portfolio.title}
           description={sections.portfolio.description}
         />

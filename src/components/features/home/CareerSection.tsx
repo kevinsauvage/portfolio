@@ -9,9 +9,13 @@ const COLLAPSED_FROM = 1;
 
 const CareerSection = () => {
   return (
-    <Section id='career'>
+    <Section id='career' aria-labelledby='career-title'>
       <div className={SECTION_STACK}>
-        <SectionHeader title={sections.career.title} description={sections.career.description} />
+        <SectionHeader
+          id='career-title'
+          title={sections.career.title}
+          description={sections.career.description}
+        />
 
         <ol className="relative space-y-12 before:absolute before:bottom-2 before:left-[6px] before:top-2 before:w-px before:bg-zinc-800 before:content-['']">
           {jobs.map((job, index) => (

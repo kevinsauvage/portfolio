@@ -240,7 +240,9 @@ const CookieBanner = ({ openSettings = false }: Properties) => {
             <div className='flex items-start gap-4'>
               <IconTile icon={SlidersHorizontal} className='size-10' />
               <div className='min-w-0 flex-1'>
-                <H4 id='cookie-preferences-title'>{copy.preferences.title}</H4>
+                <H4 as='h2' id='cookie-preferences-title'>
+                  {copy.preferences.title}
+                </H4>
                 <BodySmall className='max-w-2xl mt-1.5 text-zinc-400'>
                   {copy.preferences.description}
                 </BodySmall>
@@ -273,7 +275,9 @@ const CookieBanner = ({ openSettings = false }: Properties) => {
             <div className='flex min-w-0 items-start gap-4'>
               <IconTile icon={Cookie} className='size-10' />
               <div>
-                <H4 id='cookie-banner-title'>{copy.banner.title}</H4>
+                <H4 as='h2' id='cookie-banner-title'>
+                  {copy.banner.title}
+                </H4>
                 <BodySmall className='max-w-2xl mt-1 sm:mt-1.5 text-zinc-400'>
                   {copy.banner.description}
                 </BodySmall>

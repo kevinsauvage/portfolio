@@ -25,6 +25,7 @@ const ContactSection = () => {
       <MeshGradient />
       <Section
         id='contact'
+        aria-labelledby='contact-title'
         className='max-w-4xl min-h-dvh flex flex-col justify-center items-center scroll-m-0 relative'
         spacing='sm'
         reveal={false}
@@ -32,6 +33,7 @@ const ContactSection = () => {
         <div className={`relative z-10 w-full ${SECTION_STACK}`}>
           <Reveal>
             <SectionHeader
+              id='contact-title'
               title={sections.contact.title}
               description={sections.contact.description}
               align='center'
