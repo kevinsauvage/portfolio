@@ -50,8 +50,6 @@
   /* Animations */
   --animate-slide-in-left: slideInLeft 0.5s ease-out;
   --animate-mesh-slow: meshGradient 14s ease-in-out infinite alternate;
-  /* Always-visible backgrounds: one pass that ends within 5s (RGAA 13.8). */
-  --animate-mesh-once: meshGradient 5s ease-in-out 1;
 
   /* Box Shadows — neutral elevation (offset + soft blur, no colored halo) */
   --shadow-lift-sm: 0 2px 6px -1px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -154,19 +152,8 @@
   }
 }
 
-.mesh-drift {
-  animation: meshDrift 18s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-@keyframes meshDrift {
-  from {
-    transform: translate3d(-4%, -2%, 0) scale(1.05);
-  }
-
-  to {
-    transform: translate3d(4%, 3%, 0) scale(1.14);
-  }
+html[data-motion='paused'] .animate-mesh-slow {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

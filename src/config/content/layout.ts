@@ -58,6 +58,7 @@ export const layout = {
       },
     },
     copyright: 'All rights reserved.',
+    motion: { pause: 'Pause animations', play: 'Play animations' },
   },
 } as const;
 

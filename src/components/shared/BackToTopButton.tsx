@@ -24,7 +24,7 @@ const BackToTopButton: React.FC = () => (
     type='button'
     onClick={scrollToTop}
     className={clsx(
-      'fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.5rem,env(safe-area-inset-right))] z-40 p-3 rounded-full bg-gradient-to-br from-secondary-600 to-primary-500 shadow-lg transition-[transform,box-shadow,opacity] duration-200 ease-out hover:shadow-xl hover:scale-110',
+      'fixed bottom-[calc(var(--cookie-banner-clearance,0px)+max(6.5rem,env(safe-area-inset-bottom)))] right-[max(1.5rem,env(safe-area-inset-right))] z-40 p-3 rounded-full bg-gradient-to-br from-secondary-600 to-primary-500 shadow-lg transition-[transform,box-shadow,opacity] duration-200 ease-out hover:shadow-xl hover:scale-110',
       FOCUS_RING,
       'text-zinc-50',
       'invisible opacity-0 translate-y-4 [.page-scrolled-far_&]:visible [.page-scrolled-far_&]:opacity-100 [.page-scrolled-far_&]:translate-y-0'

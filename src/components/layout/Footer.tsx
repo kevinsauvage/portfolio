@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import ContactInfo from '@/components/shared/ContactInfo';
 import CookieSettingsButton from '@/components/shared/CookieSettingsButton';
+import MotionToggle from '@/components/shared/MotionToggle';
 import { BodySmall, H3, H4 } from '@/components/ui/Typography';
 import { layout, siteMap } from '@/config/content';
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
@@ -92,6 +93,9 @@ const Footer: React.FC = () => {
               </li>
               <li>
                 <CookieSettingsButton />
+              </li>
+              <li>
+                <MotionToggle />
               </li>
             </ul>
           </nav>

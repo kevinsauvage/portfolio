@@ -106,12 +106,10 @@ Type components (`src/components/ui/Typography`):
   credential), optional description, issuer and date.
 - `prefers-reduced-motion: reduce` globally collapses durations to `0.01ms` and disables
   `card-enter`/`reveal` animations (`globals.css`).
-- Nothing loops past 5s without user action (RGAA 13.8 / WCAG 2.2.2): always-visible
-  `MeshGradient` backgrounds use `animate-mesh-once` (single 5s pass), and status `animate-ping` dots
-  are capped at 5 iterations. **Exception to review:** card surfaces use `.mesh-drift`, an
-  always-running transform drift that is hidden on hover/focus and stopped by
-  `prefers-reduced-motion`; an infinite loop has no user control, so treat it as a known
-  trade-off (swapping it for `animate-mesh-once` restores strict compliance).
+- Nothing loops past 5s without user control (RGAA 13.8 / WCAG 2.2.2): every `MeshGradient` runs
+  `animate-mesh-slow` (14s, infinite alternate), and the footer `MotionToggle` pauses it through
+  `html[data-motion='paused']`, remembered in `localStorage`. `prefers-reduced-motion` stops it
+  without the toggle. Status `animate-ping` dots are capped at 5 iterations.
 - **Hover parity:** card lift (`--hover-transform`) and glow/zoom are mirrored on `:focus-within` so
   keyboard users get the same affordance (see `globals.css` + `Card`/`CardImage`).
 - **Project card:** `ProjectCard` stacks badge/role, title, a full-width web capture (`2.4:1` from
