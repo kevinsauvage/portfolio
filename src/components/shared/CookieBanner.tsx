@@ -10,6 +10,7 @@ import {
   type CookieCategoryName,
   cookies as copy,
 } from '@/config/content/cookies';
+import { useBannerClearance } from '@/hooks/useBannerClearance';
 import {
   consentFromFormData,
   type ConsentSettings,
@@ -167,6 +168,7 @@ const CookieBanner = ({ openSettings = false }: Properties) => {
   const [stored] = useState(readStoredConsent);
   const panelRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
+  useBannerClearance(panelRef, showBanner || showPreferences);
 
   // Reopened from the footer: move focus into the panel, and hand it back to
   // the trigger once the panel closes.

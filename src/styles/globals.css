@@ -183,6 +183,7 @@
 html {
   -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
+  scroll-padding-bottom: var(--cookie-banner-clearance, 0px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -229,6 +230,7 @@ select:-webkit-autofill:focus {
 }
 
 body {
+  padding-bottom: var(--cookie-banner-clearance, 0px);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

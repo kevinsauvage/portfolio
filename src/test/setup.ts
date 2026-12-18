@@ -29,7 +29,15 @@ vi.mock('next/image', () => ({
   },
 }));
 
-// jsdom does not implement matchMedia or IntersectionObserver.
+// jsdom does not implement matchMedia, IntersectionObserver or ResizeObserver.
+vi.stubGlobal(
+  'ResizeObserver',
+  class {
+    observe = vi.fn();
+    disconnect = vi.fn();
+  }
+);
+
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: vi.fn().mockImplementation((query: string) => ({
